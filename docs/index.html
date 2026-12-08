@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AHD4Inventory (AIPS) — Automated Design of Inventory Policy with LLMs (arXiv:2609.08071)</title>
+  <meta name="description" content="LLM-guided evolutionary program synthesis (EoH / AIPS) with optimizer-in-the-loop feedback for automated lost-sales inventory-control policy discovery (arXiv:2609.08071).">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">AHD4Inventory (AIPS) <span>arXiv:2609.08071</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#features">Core Design</a>
+        <a href="#reproduce">Quickstart</a>
+        <a href="#citation">Citation</a>
+        <a href="https://www.preet-baxi.com/research/">All Research &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill pill-navy">Preprint Under Review &middot; Management Science</span>
+        <span class="pill pill-teal">MIT License &middot; Python 3.10+ &middot; Numba / SciPy</span>
+        <span class="pill pill-amber">LLM Evolutionary Program Synthesis</span>
+      </div>
+      <h1>Automated Design of Inventory Policy with Large Language Models</h1>
+      <p class="subtitle">
+        Coupling Evolution of Heuristics (EoH) with external continuous parameter optimization and trajectory-reflection
+        analyzers to discover interpretable, high-performing ordering policies for lost-sales inventory control.
+      </p>
+      <p class="author-line">
+        Fenghua Yang, <a href="https://www.preet-baxi.com/">Preet Baxi</a>, Yi Zhang, Stefanus Jasin, Yanzhe Lei,
+        Mo Liu, Parshan Pakiman &middot; September 2026
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2609.08071" target="_blank" rel="noopener noreferrer">arXiv:2609.08071</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/AHD4Inventory" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/AHD4Inventory/blob/main/docs/inventory.md" target="_blank" rel="noopener noreferrer">Inventory Guide</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/AHD4Inventory/blob/main/docs/inventory2.md" target="_blank" rel="noopener noreferrer">Extended Guide</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-value">EoH + SciPy</div>
+      <div class="stat-label">LLM Program Synthesis<br>with Inner Parameter Tuning</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Lost-Sales</div>
+      <div class="stat-label">Fixed Lead-Time L Settings<br>Across Demand Distributions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">v1 &amp; v2</div>
+      <div class="stat-label">Curated Prompt Templates<br>with Trajectory Reflection</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Python &rarr; Math</div>
+      <div class="stat-label">Symbolic Policy Inspection<br>&amp; Batch Auto-Evaluation</div>
+    </div>
+  </div>
+
+  <main>
+    <section id="overview">
+      <h2>Research Overview</h2>
+      <p>
+        Finding optimal ordering policies for single-product, lost-sales inventory systems with positive lead times
+        suffers from the classic curse of dimensionality as lead time <em>L</em> grows. Classic analytical heuristics
+        (such as base-stock or capped base-stock policies) are interpretable and fast, yet leave substantial cost
+        improvements on the table across non-stationary or heavy-tailed demand regimes.
+      </p>
+      <p>
+        <strong>AHD4Inventory</strong> implements an <strong>Evolution of Heuristics (EoH)</strong> framework tailored
+        to operations-research policy discovery: LLMs synthesize and mutate executable Python ordering rules while an
+        outer evolutionary loop pairs candidate code with external numerical parameter optimization (SciPy), Numba-accelerated
+        trajectory evaluation, and inventory-specific reflection summaries.
+      </p>
+      <div class="callout">
+        <strong>Preprint Notice:</strong> <em>Automated Design of Inventory Policy with Large Language Models:
+        An Exploratory Study</em> (<code>arXiv:2609.08071</code>) is currently a preprint under review at
+        <em>Management Science</em>. The open-source software in <code>AHD4Inventory</code> is released under the MIT License.
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Evolutionary Synthesis Architecture</h2>
+      <div class="figure-card">
+        <img src="figures/ahd4inventory_architecture.svg" alt="AHD4Inventory Evolution of Heuristics architecture diagram">
+        <div class="figure-caption">
+          <strong>AHD4Inventory Pipeline.</strong> Combines warm-started heuristic populations (e.g., <code>base_stock.json</code>),
+          LLM evolutionary operators (<code>e1</code>, <code>e2</code>, <code>m1</code>, <code>m2</code>), optional external
+          SciPy parameter optimization, lost-sales simulation evaluation, and trajectory reflection feedback.
+        </div>
+        <div class="figure-links">
+          <a href="figures/ahd4inventory_architecture.svg">SVG</a>
+          <a href="https://github.com/preetb1199/AHD4Inventory/blob/main/eoh/src/eoh/methods/eoh/eoh.py">EoH Engine Source &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Key Framework Capabilities</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">LLM-Guided Search</div>
+          <h3>Curated Evolution Prompts</h3>
+          <p>
+            Supports both classic <code>v1</code> and expanded <code>v2</code> prompt templates with crossover
+            (<code>e1</code>, <code>e2</code>) and mutation (<code>m1</code>, <code>m2</code>) operators over
+            executable Python ordering policies.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Hybrid Optimization</div>
+          <h3>Optimizer-in-the-Loop</h3>
+          <p>
+            Separates structural policy discovery (LLM) from continuous constant tuning (<code>--external_opt</code>
+            via SciPy), with optional warm-starting from classical heuristics (<code>base_stock.json</code>).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Diagnostics &amp; Extraction</div>
+          <h3>Reflection &amp; Batch Eval</h3>
+          <p>
+            Trajectory analyzers summarize inventory dynamics during search, while <code>extract_code.py</code>,
+            <code>autoEval.py</code>, and <code>python_to_math/</code> streamline held-out testing and interpretability.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reproduce">
+      <h2>Installation &amp; Quick Start</h2>
+<pre>git clone https://github.com/preetb1199/AHD4Inventory.git
+cd AHD4Inventory
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+cd eoh &amp;&amp; pip install -e . &amp;&amp; cd ..
+
+# 1. Generate synthetic demand train/test trajectories
+python examples/inventory/evaluation/gen_data.py
+
+# 2. Launch LLM-guided evolutionary heuristic design
+python examples/inventory/runEoH.py \
+  --llm_api_endpoint &lt;ENDPOINT&gt; \
+  --llm_api_key &lt;API_KEY&gt; \
+  --llm_model &lt;MODEL&gt; \
+  --operator e1 e2 m2 \
+  --exp_continue_path base_stock.json \
+  --exp_use_continue 1 \
+  --ec_pop_size 4 --ec_n_pop 10 \
+  --dist normal_std30_L6_c1_5 --n_train 50 --n_horizon 50</pre>
+    </section>
+
+    <section id="citation">
+      <h2>Citation</h2>
+<pre>@misc{yang2026automated,
+  title         = {Automated Design of Inventory Policy with Large Language Models: An Exploratory Study},
+  author        = {Yang, Fenghua and Baxi, Preet and Zhang, Yi and Jasin, Stefanus and Lei, Yanzhe and Liu, Mo and Pakiman, Parshan},
+  year          = {2026},
+  eprint        = {2609.08071},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  note          = {Preprint, under review at Management Science}
+}</pre>
+      <p>
+        <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot;
+        <a href="https://www.preet-baxi.com/publications.html#aips-preprint">Publications</a> &middot;
+        <a href="https://github.com/preetb1199/AHD4Inventory">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    AHD4Inventory (AIPS) &middot; MIT License &middot;
+    <a href="https://github.com/preetb1199/AHD4Inventory">GitHub</a> &middot;
+    <a href="https://www.preet-baxi.com/">preet-baxi.com</a>
+  </footer>
+</body>
+</html>
