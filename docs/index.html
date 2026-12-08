@@ -4,20 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AHD4Inventory (AIPS) — Automated Design of Inventory Policy with LLMs (arXiv:2609.08071)</title>
-  <meta name="description" content="LLM-guided evolutionary program synthesis (EoH / AIPS) with optimizer-in-the-loop feedback for automated lost-sales inventory-control policy discovery (arXiv:2609.08071).">
+  <meta name="description" content="AIPS / AHD4Inventory: LLM-guided evolutionary program synthesis (EoH) with L-BFGS-B/SciPy optimization, runtime safeguards, and trajectory reflection for lost-sales inventory control (arXiv:2609.08071).">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-global-nav" aria-label="Site navigation">
+    <div class="site-global-inner">
+      <a class="site-global-brand" href="https://www.preet-baxi.com/">Preet Baxi</a>
+      <nav class="site-global-links">
+        <a href="https://www.preet-baxi.com/">Home</a>
+        <a href="https://www.preet-baxi.com/research/" aria-current="page">Research</a>
+        <a href="https://www.preet-baxi.com/publications.html">Publications</a>
+        <a href="https://www.preet-baxi.com/#about">About</a>
+        <a href="https://www.preet-baxi.com/#contact">Contact</a>
+      </nav>
+      <a class="site-global-cv" href="https://www.preet-baxi.com/assets/Preet_Baxi_CV.pdf" target="_blank" rel="noopener noreferrer">CV &#8599;</a>
+    </div>
+  </header>
   <nav class="top-nav">
     <div class="nav-inner">
       <a class="brand" href="#">AHD4Inventory (AIPS) <span>arXiv:2609.08071</span></a>
       <div class="nav-links">
         <a href="#overview">Overview</a>
         <a href="#architecture">Architecture</a>
-        <a href="#features">Core Design</a>
-        <a href="#reproduce">Quickstart</a>
-        <a href="#citation">Citation</a>
-        <a href="https://www.preet-baxi.com/research/">All Research &rarr;</a>
+        <a href="#findings">Key Findings</a>
+        <a href="#figures">Figures</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#author">Author</a>
       </div>
     </div>
   </nav>
@@ -29,136 +44,259 @@
         <span class="pill pill-teal">MIT License &middot; Python 3.10+ &middot; Numba / SciPy</span>
         <span class="pill pill-amber">LLM Evolutionary Program Synthesis</span>
       </div>
-      <h1>Automated Design of Inventory Policy with Large Language Models</h1>
+      <h1>Automated Design of Inventory Policy with Large Language Models (AIPS / AHD4Inventory)</h1>
       <p class="subtitle">
-        Coupling Evolution of Heuristics (EoH) with external continuous parameter optimization and trajectory-reflection
-        analyzers to discover interpretable, high-performing ordering policies for lost-sales inventory control.
+        Coupling Evolution of Heuristics (EoH) with L-BFGS-B/SciPy continuous parameter optimization, admissibility
+        safeguards, and trajectory-reflection analyzers to discover interpretable lost-sales inventory policies.
       </p>
       <p class="author-line">
         Fenghua Yang, <a href="https://www.preet-baxi.com/">Preet Baxi</a>, Yi Zhang, Stefanus Jasin, Yanzhe Lei,
-        Mo Liu, Parshan Pakiman &middot; September 2026
+        Mo Liu, Parshan Pakiman &middot; Preprint, September 2026
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://arxiv.org/abs/2609.08071" target="_blank" rel="noopener noreferrer">arXiv:2609.08071</a>
-        <a class="btn btn-secondary" href="https://github.com/preetb1199/AHD4Inventory" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-        <a class="btn btn-secondary" href="https://github.com/preetb1199/AHD4Inventory/blob/main/docs/inventory.md" target="_blank" rel="noopener noreferrer">Inventory Guide</a>
-        <a class="btn btn-secondary" href="https://github.com/preetb1199/AHD4Inventory/blob/main/docs/inventory2.md" target="_blank" rel="noopener noreferrer">Extended Guide</a>
+        <a class="btn btn-primary" href="https://github.com/preetb1199/AHD4Inventory">GitHub Repository</a>
+        <a class="btn btn-secondary" href="AIPS_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
+        <a class="btn btn-secondary" href="https://arxiv.org/abs/2609.08071" target="_blank" rel="noopener noreferrer">arXiv:2609.08071</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/AHD4Inventory/blob/main/docs/MATHEMATICS.md">Mathematical Foundations</a>
       </div>
     </div>
   </header>
 
   <div class="stat-strip">
     <div class="stat-card">
-      <div class="stat-value">EoH + SciPy</div>
-      <div class="stat-label">LLM Program Synthesis<br>with Inner Parameter Tuning</div>
+      <div class="stat-value">30.0% Mean</div>
+      <div class="stat-label">Cost Reduction Across<br>30 Inventory Instances</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value">Lost-Sales</div>
-      <div class="stat-label">Fixed Lead-Time L Settings<br>Across Demand Distributions</div>
+      <div class="stat-value">Up to 72.7%</div>
+      <div class="stat-label">Peak Improvement Over<br>Optimized Base-Stock</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value">v1 &amp; v2</div>
-      <div class="stat-label">Curated Prompt Templates<br>with Trajectory Reflection</div>
+      <div class="stat-value">21.8&ndash;22.6%</div>
+      <div class="stat-label">OOD Transfer Savings Across<br>10,064 Unseen Regimes</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value">Python &rarr; Math</div>
-      <div class="stat-label">Symbolic Policy Inspection<br>&amp; Batch Auto-Evaluation</div>
+      <div class="stat-value">~30,000</div>
+      <div class="stat-label">Policy Proposals Synthesized<br>with Runtime Safeguards</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">~$0.10 / Run</div>
+      <div class="stat-label">LLM API Cost Achieving<br>~42% Cost Reduction</div>
     </div>
   </div>
 
   <main>
     <section id="overview">
-      <h2>Research Overview</h2>
+      <h2>Research Overview &amp; Scientific Motivation</h2>
       <p>
-        Finding optimal ordering policies for single-product, lost-sales inventory systems with positive lead times
-        suffers from the classic curse of dimensionality as lead time <em>L</em> grows. Classic analytical heuristics
-        (such as base-stock or capped base-stock policies) are interpretable and fast, yet leave substantial cost
-        improvements on the table across non-stationary or heavy-tailed demand regimes.
+        Finding optimal ordering policies for single-product, lost-sales inventory systems with fixed positive lead
+        time <em>L</em> suffers from the classic curse of dimensionality because the entire <em>L</em>-period pipeline
+        of outstanding orders enters the dynamic-programming state space. Classical analytical heuristics (such as
+        base-stock or capped base-stock rules) remain interpretable and fast, yet leave major cost savings unrealized
+        under long lead times, high demand volatility, and skewed lost-sales penalties.
       </p>
       <p>
-        <strong>AHD4Inventory</strong> implements an <strong>Evolution of Heuristics (EoH)</strong> framework tailored
-        to operations-research policy discovery: LLMs synthesize and mutate executable Python ordering rules while an
-        outer evolutionary loop pairs candidate code with external numerical parameter optimization (SciPy), Numba-accelerated
-        trajectory evaluation, and inventory-specific reflection summaries.
+        <strong>AIPS / AHD4Inventory</strong> couples <strong>Evolution of Heuristics (EoH)</strong> with an
+        inner continuous optimizer (L-BFGS-B / SciPy), runtime admissibility safeguards, Numba-accelerated simulation,
+        and trajectory reflection analyzers&mdash;letting LLMs focus on discovering nonlinear structural control laws
+        while numerical optimization calibrates scalar parameters.
       </p>
       <div class="callout">
         <strong>Preprint Notice:</strong> <em>Automated Design of Inventory Policy with Large Language Models:
         An Exploratory Study</em> (<code>arXiv:2609.08071</code>) is currently a preprint under review at
-        <em>Management Science</em>. The open-source software in <code>AHD4Inventory</code> is released under the MIT License.
+        <em>Management Science</em>. The open-source EoH synthesis and evaluation framework in <code>AHD4Inventory</code>
+        is released under the MIT License.
       </div>
     </section>
 
     <section id="architecture">
-      <h2>Evolutionary Synthesis Architecture</h2>
+      <h2>Architecture &amp; Evolutionary Synthesis Loop</h2>
       <div class="figure-card">
-        <img src="figures/ahd4inventory_architecture.svg" alt="AHD4Inventory Evolution of Heuristics architecture diagram">
+        <img src="figures/fig01_architecture_pipeline.png" alt="AHD4Inventory AIPS end-to-end evolutionary synthesis architecture">
         <div class="figure-caption">
-          <strong>AHD4Inventory Pipeline.</strong> Combines warm-started heuristic populations (e.g., <code>base_stock.json</code>),
-          LLM evolutionary operators (<code>e1</code>, <code>e2</code>, <code>m1</code>, <code>m2</code>), optional external
-          SciPy parameter optimization, lost-sales simulation evaluation, and trajectory reflection feedback.
+          <strong>Figure 1 &mdash; AHD4Inventory (AIPS) Architecture.</strong> Warm-started heuristic pools feed LLM
+          evolutionary operators (<code>e1</code>, <code>e2</code>, <code>m1</code>, <code>m2</code>), inner L-BFGS-B/SciPy
+          parameter fitting, Numba lost-sales trajectory evaluation, comparative reflection, and symbolic <code>python_to_math</code> export.
         </div>
         <div class="figure-links">
-          <a href="figures/ahd4inventory_architecture.svg">SVG</a>
-          <a href="https://github.com/preetb1199/AHD4Inventory/blob/main/eoh/src/eoh/methods/eoh/eoh.py">EoH Engine Source &rarr;</a>
+          <a href="figures/fig01_architecture_pipeline.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig01_architecture_pipeline.svg">SVG</a>
+          <a href="figures/pdf/fig01_architecture_pipeline.pdf">PDF</a>
+          <a href="https://github.com/preetb1199/AHD4Inventory/blob/main/docs/ARCHITECTURE.md">Architecture Docs &rarr;</a>
         </div>
       </div>
     </section>
 
-    <section id="features">
-      <h2>Key Framework Capabilities</h2>
+    <section id="findings">
+      <h2>Headline Preprint Findings &amp; Engineering Highlights</h2>
       <div class="grid-3">
         <div class="card">
-          <div class="card-tag">LLM-Guided Search</div>
-          <h3>Curated Evolution Prompts</h3>
+          <div class="card-tag">In-Distribution Gains</div>
+          <h3>30.0% Mean / 72.7% Peak Cut</h3>
           <p>
-            Supports both classic <code>v1</code> and expanded <code>v2</code> prompt templates with crossover
-            (<code>e1</code>, <code>e2</code>) and mutation (<code>m1</code>, <code>m2</code>) operators over
-            executable Python ordering policies.
+            Across ~30,000 generated policy proposals spanning 30 lost-sales inventory instances, AIPS achieved
+            <strong>30.0%</strong> mean cost reduction and up to <strong>72.7%</strong> improvement over optimized
+            base-stock benchmarks.
           </p>
         </div>
         <div class="card">
-          <div class="card-tag">Hybrid Optimization</div>
-          <h3>Optimizer-in-the-Loop</h3>
+          <div class="card-tag">OOD Generalization</div>
+          <h3>21.8&ndash;22.6% on 10,064 Regimes</h3>
           <p>
-            Separates structural policy discovery (LLM) from continuous constant tuning (<code>--external_opt</code>
-            via SciPy), with optional warm-starting from classical heuristics (<code>base_stock.json</code>).
+            Discovered symbolic policy structures transfer out-of-distribution: after continuous parameter
+            reoptimization, AIPS policies sustain <strong>21.75%&ndash;22.60%</strong> cost savings across
+            <strong>10,064</strong> unseen operating regimes.
           </p>
         </div>
         <div class="card">
-          <div class="card-tag">Diagnostics &amp; Extraction</div>
-          <h3>Reflection &amp; Batch Eval</h3>
+          <div class="card-tag">Cost-Efficiency</div>
+          <h3>~42% Reduction at $0.10 / Run</h3>
           <p>
-            Trajectory analyzers summarize inventory dynamics during search, while <code>extract_code.py</code>,
-            <code>autoEval.py</code>, and <code>python_to_math/</code> streamline held-out testing and interpretability.
+            Ablation studies isolate structural-search value from inner numerical tuning, achieving approximately
+            <strong>42%</strong> cost reduction at just <strong>~$0.10</strong> in LLM API usage per evolutionary run.
           </p>
         </div>
+        <div class="card">
+          <div class="card-tag">Hybrid Decomposition</div>
+          <h3>Structure vs. Scalar Constants</h3>
+          <p>
+            Delegating continuous constants to SciPy / L-BFGS-B (<code>--external_opt</code>) prevents LLMs from
+            wasting generations guessing floating-point thresholds and dramatically stabilizes convergence.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Runtime Safeguards</div>
+          <h3>Admissibility &amp; Non-Negativity</h3>
+          <p>
+            Generated Python heuristics execute inside strict admissibility checks enforcing finite, non-negative
+            ordering quantities and fast timeout protection during batch population evaluation.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Interpretability</div>
+          <h3>Executable Code &rarr; Math</h3>
+          <p>
+            Unlike opaque deep-RL policies, discovered ordering rules are compact, human-auditable Python functions
+            supported by <code>python_to_math/</code> inspection and <code>autoEval.py</code> batch verification.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>Scientific Figures (Deterministically Regenerated at $0.00)</h2>
+      <p>
+        Figures below combine verified <code>arXiv:2609.08071</code> headline summaries with deterministic offline
+        lost-sales inventory simulations generated via <code>python scripts/regenerate_public_figures.py</code>.
+      </p>
+
+      <div class="figure-card">
+        <img src="figures/fig02_aips_headline_benchmarks.png" alt="Figure 2: AIPS preprint headline benchmarks and generalization breadth" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 2 &mdash; Verified AIPS Preprint Headline Results &amp; Evaluation Scale (<code>arXiv:2609.08071</code>).</strong>
+          Left: cost reduction vs. optimized base-stock across 30 instances (30.0% mean, 72.7% peak), 10,064 unseen OOD regimes
+          (21.75%&ndash;22.60%), and budget-constrained ~$0.10 runs (~42%). Right: evaluation scale across proposals and regimes.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig02_aips_headline_benchmarks.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig02_aips_headline_benchmarks.svg">SVG</a>
+          <a href="figures/pdf/fig02_aips_headline_benchmarks.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig03_lost_sales_leadtime_simulation.png" alt="Figure 3: Lost-sales lead-time simulation comparing base-stock vs nonlinear pipeline policies" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 3 &mdash; Lost-Sales Lead-Time Dynamics (Deterministic Offline Simulation).</strong>
+          As replenishment lead time <em>L</em> grows from 1 to 8 periods, linear base-stock over-orders following demand spikes;
+          capped and pipeline-weighted nonlinear rules systematically lower mean per-period holding + lost-sales cost.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig03_lost_sales_leadtime_simulation.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig03_lost_sales_leadtime_simulation.svg">SVG</a>
+          <a href="figures/pdf/fig03_lost_sales_leadtime_simulation.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig04_penalty_ratio_sensitivity.png" alt="Figure 4: Penalty-to-holding ratio sensitivity and order capping intuition" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 4 &mdash; Penalty Ratio Sensitivity &amp; Order-Capping Intuition (L = 6).</strong>
+          Left: per-period cost sensitivity across lost-sales penalty ratios <em>p/h</em> &isin; {2, 4, 9, 19}.
+          Right: sample volatile demand path illustrating why order caps dampen bullwhip over-reaction.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig04_penalty_ratio_sensitivity.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig04_penalty_ratio_sensitivity.svg">SVG</a>
+          <a href="figures/pdf/fig04_penalty_ratio_sensitivity.pdf">PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <h2>Lost-Sales Dynamics &amp; Interactive Critical-Fractile Explorer</h2>
+      <div class="formula-box">
+        I<sub>t+1</sub> = (I<sub>t</sub> + q<sub>t&minus;L</sub> &minus; D<sub>t</sub>)<sup>+</sup>,
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        &phi;* = p / (p + h)
+      </div>
+      <p>
+        Explore how holding cost <em>h</em>, lost-sales penalty <em>p</em>, and lead time <em>L</em> shape the
+        newsvendor critical fractile &phi;* and the dynamic-programming state dimensionality of a lost-sales system.
+      </p>
+      <div class="calc-card">
+        <label for="phSlider"><strong>Lost-Sales Penalty Ratio (p / h):</strong> <span id="phVal">9</span></label>
+        <input id="phSlider" type="range" min="1" max="25" step="1" value="9">
+        <label for="leadSlider"><strong>Replenishment Lead Time (L periods):</strong> <span id="leadVal">6</span></label>
+        <input id="leadSlider" type="range" min="1" max="12" step="1" value="6">
+        <div class="calc-grid">
+          <div class="calc-metric"><small>Critical Fractile p/(p+h)</small><strong id="cfVal">90.0%</strong></div>
+          <div class="calc-metric"><small>DP State Vector Dimension</small><strong id="dimVal">7 (I_t + 6 pipe)</strong></div>
+          <div class="calc-metric"><small>10-Grid Exact DP States</small><strong id="statesVal">10<sup>7</sup></strong></div>
+          <div class="calc-metric"><small>Tractability Regime</small><strong id="tractVal">Exact DP Infeasible</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="limitations">
+      <h2>Limitations &amp; Preprint Scope Disclosures</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Scope Dimension</th><th>Explicit Boundary</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Preprint Under Review</strong></td><td><code>arXiv:2609.08071</code> is currently under review at <em>Management Science</em> and not yet peer-reviewed.</td></tr>
+            <tr><td><strong>Offline Simulation Figures vs. Preprint Tables</strong></td><td>Figure 2 summarizes verified preprint results from <code>arXiv:2609.08071</code>; Figures 3&ndash;4 are self-contained $0.00 synthetic lost-sales simulations illustrating structural intuition.</td></tr>
+            <tr><td><strong>Code Execution Hygiene</strong></td><td>LLM-synthesized candidate code should always be evaluated inside isolated environments with strict timeouts and admissibility checks.</td></tr>
+            <tr><td><strong>Single-Product Scope</strong></td><td>Current public benchmarks focus on single-product, fixed-lead-time lost-sales inventory models; multi-echelon and stochastic-lead-time extensions remain active research.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <section id="reproduce">
-      <h2>Installation &amp; Quick Start</h2>
+      <h2>Reproducibility &amp; Quick Start</h2>
 <pre>git clone https://github.com/preetb1199/AHD4Inventory.git
 cd AHD4Inventory
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 cd eoh &amp;&amp; pip install -e . &amp;&amp; cd ..
 
-# 1. Generate synthetic demand train/test trajectories
-python examples/inventory/evaluation/gen_data.py
+# 1. Regenerate all 4 public figures offline ($0.00 API)
+python3 scripts/regenerate_public_figures.py
 
-# 2. Launch LLM-guided evolutionary heuristic design
-python examples/inventory/runEoH.py \
-  --llm_api_endpoint &lt;ENDPOINT&gt; \
-  --llm_api_key &lt;API_KEY&gt; \
-  --llm_model &lt;MODEL&gt; \
-  --operator e1 e2 m2 \
-  --exp_continue_path base_stock.json \
-  --exp_use_continue 1 \
-  --ec_pop_size 4 --ec_n_pop 10 \
-  --dist normal_std30_L6_c1_5 --n_train 50 --n_horizon 50</pre>
+# 2. Generate synthetic demand trajectories
+python3 examples/inventory/evaluation/gen_data.py
+
+# 3. Launch LLM-guided evolutionary heuristic design (requires your own LLM API key)
+python3 examples/inventory/runEoH.py \
+  --llm_api_endpoint &lt;ENDPOINT&gt; --llm_api_key &lt;API_KEY&gt; --llm_model &lt;MODEL&gt; \
+  --operator e1 e2 m2 --exp_continue_path base_stock.json --exp_use_continue 1 \
+  --ec_pop_size 4 --ec_n_pop 10 --dist normal_std30_L6_c1_5 --n_train 50 --n_horizon 50</pre>
     </section>
 
-    <section id="citation">
-      <h2>Citation</h2>
+    <section id="author">
+      <h2>Citation &amp; Authors</h2>
 <pre>@misc{yang2026automated,
   title         = {Automated Design of Inventory Policy with Large Language Models: An Exploratory Study},
   author        = {Yang, Fenghua and Baxi, Preet and Zhang, Yi and Jasin, Stefanus and Lei, Yanzhe and Liu, Mo and Pakiman, Parshan},
@@ -169,9 +307,11 @@ python examples/inventory/runEoH.py \
   note          = {Preprint, under review at Management Science}
 }</pre>
       <p>
-        <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot;
-        <a href="https://www.preet-baxi.com/publications.html#aips-preprint">Publications</a> &middot;
-        <a href="https://github.com/preetb1199/AHD4Inventory">GitHub</a>
+        <strong>Preet Baxi</strong> &middot;
+        <a href="https://www.preet-baxi.com/">Personal Website</a> &middot;
+        <a href="https://www.preet-baxi.com/research/">All Research</a> &middot;
+        <a href="https://github.com/preetb1199/AHD4Inventory">GitHub</a> &middot;
+        <a href="AIPS_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
       </p>
     </section>
   </main>
@@ -181,5 +321,27 @@ python examples/inventory/runEoH.py \
     <a href="https://github.com/preetb1199/AHD4Inventory">GitHub</a> &middot;
     <a href="https://www.preet-baxi.com/">preet-baxi.com</a>
   </footer>
+
+  <script>
+    (function () {
+      const phEl = document.getElementById('phSlider');
+      const lEl = document.getElementById('leadSlider');
+      function update() {
+        const ph = parseInt(phEl.value, 10);
+        const L = parseInt(lEl.value, 10);
+        const cf = (100 * ph) / (ph + 1);
+        const dim = L + 1;
+        document.getElementById('phVal').textContent = String(ph);
+        document.getElementById('leadVal').textContent = String(L);
+        document.getElementById('cfVal').textContent = cf.toFixed(1) + '%';
+        document.getElementById('dimVal').textContent = dim + ' (I_t + ' + L + ' pipe)';
+        document.getElementById('statesVal').innerHTML = '10<sup>' + dim + '</sup>';
+        document.getElementById('tractVal').textContent = L <= 3 ? 'Exact DP Tractable' : L <= 5 ? 'High Dimensional' : 'Exact DP Infeasible';
+      }
+      phEl.addEventListener('input', update);
+      lEl.addEventListener('input', update);
+      update();
+    })();
+  </script>
 </body>
 </html>

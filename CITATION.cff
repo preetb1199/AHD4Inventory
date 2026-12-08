@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use AHD4Inventory (AIPS) in your research, please cite the arXiv preprint below."
+title: "AHD4Inventory: Evolutionary Heuristic Design for Inventory Control (AIPS)"
+type: software
+authors:
+  - family-names: Yang
+    given-names: Fenghua
+  - family-names: Baxi
+    given-names: Preet
+  - family-names: Zhang
+    given-names: Yi
+  - family-names: Jasin
+    given-names: Stefanus
+  - family-names: Lei
+    given-names: Yanzhe
+  - family-names: Liu
+    given-names: Mo
+  - family-names: Pakiman
+    given-names: Parshan
+url: "https://www.preet-baxi.com/AHD4Inventory/"
+repository-code: "https://github.com/preetb1199/AHD4Inventory"
+license: MIT
+identifiers:
+  - type: url
+    value: "https://arxiv.org/abs/2609.08071"
